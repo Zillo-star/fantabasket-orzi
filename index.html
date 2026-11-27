@@ -2828,6 +2828,7 @@ const db=supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{
     detectSessionInUrl:true
   }
 });
+window.db = db;
 const el=id=>document.getElementById(id);
 
 /* =========================================
