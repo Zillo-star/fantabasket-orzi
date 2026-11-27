@@ -15214,7 +15214,7 @@ function parseLocalDeadline(value){
     Number(m[6] || 0)
   );
 }
-let calendarRequest = 0;
+window.calendarRequest = 0;
 async function calendar(dayNumber = null, onlyMatchId = null){
   const request = ++calendarRequest;
   const previousNode = el("content").firstElementChild;
