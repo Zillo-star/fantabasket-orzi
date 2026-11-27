@@ -19051,7 +19051,7 @@ if(homeIsBot || awayIsBot){
      RENDER
   ========================= */
 
-if(request !== calendarRequest || el("content").firstElementChild !== previousNode) return;
+if(request !== window.calendarRequest || el("content").firstElementChild !== previousNode) return;
 el("content").innerHTML =
   html;
 
