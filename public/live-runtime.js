@@ -76,7 +76,7 @@
       .select("id,manager_id,matchday_id,player_id,raw_score,lineup_multiplier,captain_multiplier,final_score,manual_override")
       .eq("matchday_id", day));
     const coaches = await rows(() => db.from("fantasy_coach_scores")
-      .select("id,manager_id,matchday_id,real_team_id,raw_score,final_score")
+      .select("id,manager_id,matchday_id,real_team_id,raw_score,final_score,manual_override")
       .eq("matchday_id", day));
     const snapshot = { players: new Map(players.map(row => [playerKey(row), row])),
       coaches: new Map(coaches.map(row => [coachKey(row), row])) };
@@ -89,7 +89,9 @@
     const player = kind === "players";
     const key = (player ? playerKey : coachKey)(proposed);
     const existing = snapshot[kind].get(key);
-    if((player && existing?.manual_override === true) || sameFields(existing, proposed)) return {error:null, skipped:true};
+    if(existing?.manual_override === true || sameFields(existing, proposed)) {
+  return {error:null, skipped:true};
+}
     const table = player ? "fantasy_scores" : "fantasy_coach_scores";
     let query;
     if(existing){
