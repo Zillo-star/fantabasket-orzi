@@ -19114,7 +19114,7 @@ async function standings(){
 
   (r.data || []).forEach(x => {
 
-    if(x.home && !x.home.is_bot && !a[x.home.id]){
+    if(x.home && !a[x.home.id]){
       a[x.home.id] = {
         id: x.home.id,
         name: x.home.name,
@@ -19128,7 +19128,7 @@ async function standings(){
       };
     }
 
-    if(x.away && !x.away.is_bot && !a[x.away.id]){
+    if(x.away && !a[x.away.id]){
       a[x.away.id] = {
         id: x.away.id,
         name: x.away.name,
@@ -19162,7 +19162,7 @@ const awayScore = Number(x.away_score || 0);
 
     /* ----- CASA ----- */
 
-    if(x.home_manager_id && !homeBot){
+    if(x.home_manager_id){
 
       const t = a[x.home_manager_id];
 
@@ -19190,7 +19190,7 @@ const awayScore = Number(x.away_score || 0);
 
     /* ----- TRASFERTA ----- */
 
-    if(x.away_manager_id && !awayBot){
+    if(x.away_manager_id){
 
       const t = a[x.away_manager_id];
 
