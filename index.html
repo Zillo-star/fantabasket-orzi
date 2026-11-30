@@ -7876,21 +7876,23 @@ window.loadLiveFantasyScores = FantaRuntime.singleFlight(async function(){
        2. LEAGUE MATCHES
     ========================================================= */
 
-    const leagueMatchesResult = await db
-      .from("league_matches")
-      .select(`
-        id,
-        matchday_number,
-        home_manager_id,
-        away_manager_id,
-        home_score,
-        away_score,
-        home_points,
-        away_points,
-        completed
-      `)
-      .order("matchday_number")
-      .order("id");
+const leagueMatchesResult = await db
+  .from("league_matches")
+  .select(`
+    id,
+    matchday_number,
+    home_manager_id,
+    away_manager_id,
+    home_score,
+    away_score,
+    home_points,
+    away_points,
+    completed,
+    home:home_manager_id(is_bot),
+    away:away_manager_id(is_bot)
+  `)
+  .order("matchday_number")
+  .order("id");
 
     if(leagueMatchesResult.error){
 
