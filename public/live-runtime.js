@@ -101,15 +101,18 @@
           .or("manual_override.is.null,manual_override.eq.false");
       }
     }else{
-      // Concurrent inserts (including manual overrides) must never be overwritten.
-      query = db.from(table).upsert(proposed, {
-        onConflict: player ? "manager_id,matchday_id,player_id" : "manager_id,matchday_id",
-        ignoreDuplicates:true
-      });
+      // Inserisce solo se il punteggio non esiste nello snapshot.
+      // Non usa onConflict: evita di dipendere da un vincolo specifico.
+      query = db.from(table).insert(proposed);
     }
+
     const result = await query;
-    if(result.error) throw result.error; // Stop this run before publishing incomplete totals.
-    if(existing) snapshot[kind].set(key, {...existing, ...proposed});
+
+    if(result.error) throw result.error;
+
+    // Aggiorna lo snapshot anche dopo un nuovo inserimento.
+    snapshot[kind].set(key, {...existing, ...proposed});
+
     return result;
   }
 
