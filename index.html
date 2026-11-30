@@ -10114,6 +10114,23 @@ scoreBox.textContent =
         "==="
       );
 
+console.table(coaches.map(coach => {
+  const teamEntry = ctx.teamToGame[String(coach.real_team_id)];
+  const game = teamEntry?.game;
+  const info = game ? globalGamesData[game]?.info : null;
+
+  return {
+    giornata: day,
+    allenatore: coach.real_teams?.coach,
+    squadra: coach.real_teams?.name,
+    real_team_id: coach.real_team_id,
+    partita_trovata: Boolean(teamEntry),
+    webpont_id: game || null,
+    dati_webpont: Boolean(info),
+    risultato_casa: info?.homeScore ?? null,
+    risultato_trasferta: info?.awayScore ?? null
+  };
+}));
 
       for(const coach of coaches){
 
