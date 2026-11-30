@@ -10473,11 +10473,23 @@ if (coachScores.error) {
       ===================================================== */
 
       const leagueMatches =
-        ctx.leagueMatches || [];
+  ctx.leagueMatches || [];
 
+// FantaBot vale sempre 1 punto, senza formazione.
+for(const match of leagueMatches){
 
-      let everyFantasyMatchHasScore =
-        leagueMatches.length === 5;
+  if(match.home?.is_bot === true){
+    totals[String(match.home_manager_id)] = 1.0;
+  }
+
+  if(match.away?.is_bot === true){
+    totals[String(match.away_manager_id)] = 1.0;
+  }
+
+}
+
+let everyFantasyMatchHasScore =
+  leagueMatches.length === 5;
 
 
       for(
