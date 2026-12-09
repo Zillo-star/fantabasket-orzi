@@ -15513,12 +15513,13 @@ window.calendarSelectedDay = selectedDay;
 
   if(managerIds.length && matchdayIds.length){
 
-    let l = await db.from("lineups")
-      .select(`
-        id,
-        manager_id,
-        matchday_id
-      `)
+let l = await db.from("lineups")
+  .select(`
+    id,
+    manager_id,
+    matchday_id,
+    is_auto
+  `)
       .in("manager_id",managerIds)
       .in("matchday_id",matchdayIds);
 
