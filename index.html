@@ -15870,8 +15870,15 @@ function getPlayerData(lp){
   };
 }
 
-  myPlayers = myPlayers.map(getPlayerData);
-  opponentPlayers = opponentPlayers.map(getPlayerData);
+myPlayers = myPlayers.map(x => ({
+  ...getPlayerData(x),
+  isAutoLineup: myLineup?.is_auto === true
+}));
+
+opponentPlayers = opponentPlayers.map(x => ({
+  ...getPlayerData(x),
+  isAutoLineup: opponentLineup?.is_auto === true
+}));
 
   // ------------------------------------------------------------
   // SCORE
