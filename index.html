@@ -16959,6 +16959,16 @@ function playerCard(x,side){
     x.player_id
   );
 
+  let playerTextColor =
+    x.isAutoLineup
+      ? "#ff5b6e"
+      : "#ffffff";
+
+  let playerScoreColor =
+    x.isAutoLineup
+      ? "#ff5b6e"
+      : "#c4b5fd";
+   
   let isCaptain =
     x.captain === true ||
     x.is_captain === true;
